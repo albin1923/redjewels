@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.data/
+out/
+build/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.pem
+WEB DEVELOPMENT AND SERVICES AGREEMENT_Red Jewels.pdf
