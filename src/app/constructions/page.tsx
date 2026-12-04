@@ -24,60 +24,50 @@ export default function ConstructionsHomePage() {
     <div className="min-h-screen bg-[#070709] text-zinc-100">
       <Navbar division="constructions" />
 
-      {/* Editorial Hero */}
-      <section className="relative overflow-hidden border-b border-zinc-800/80">
-        <div className="absolute inset-0">
-          <img
-            src="/images/photos/constructions-hero.jpg"
-            alt="Red Jewels Constructions"
-            className="h-full w-full object-cover opacity-25 grayscale contrast-125"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070709] via-[#070709]/85 to-[#070709]/40" />
-          <div className="absolute -right-24 top-0 h-[440px] w-[440px] rounded-full bg-red-600/15 blur-[120px]" />
-          <div className="absolute inset-0 bg-architectural-grid opacity-55" />
-        </div>
-
-        <div className="relative mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28">
-          <div className="max-w-3xl space-y-6 animate-fade-in-up">
-            <div className="flex items-center gap-3">
-              <span className="inline-block h-2 w-2 rotate-45 bg-red-600" />
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.3em] text-zinc-400">
-                constructions.redjewelsventures.com · KOTTAYAM
-              </p>
-            </div>
-
-            <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
-              <span className="text-metallic">RED JEWELS </span>
-              <span className="text-ruby-facet">BUILDERS</span>
-              <span className="font-serif-editorial ml-3 text-4xl font-normal italic lowercase text-zinc-300 sm:text-6xl">
-                &amp; turf
-              </span>
+      <section className="division-hero border-b border-zinc-800/80 bg-white">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+          <div className="relative z-10 py-14 sm:py-20 lg:col-span-7 lg:py-24">
+            <p className="site-kicker">Red Jewels Builders · Kottayam</p>
+            <h1 className="site-hero-title mt-7 text-6xl leading-[0.85] sm:text-8xl lg:text-[7.5rem]">
+              <span className="block">Made for</span>
+              <span className="block text-red-600">real life.</span>
             </h1>
-
-            <p className="font-mono-tech text-[11px] uppercase tracking-[0.26em] text-zinc-400">
-              AFFORDABLE QUALITY DREAM HOMES · COMMERCIAL RCC · FIFA-GRADE TURF ARENAS
+            <p className="mt-4 font-display text-2xl font-semibold uppercase tracking-wide text-zinc-500 sm:text-3xl">
+              Homes · Commercial · Turf
             </p>
-
-            <p className="border-l-2 border-red-600 pl-5 text-sm sm:text-base leading-relaxed text-zinc-300">
+            <p className="mt-6 max-w-xl border-l-4 border-red-600 pl-5 text-sm leading-relaxed text-zinc-400 sm:text-base">
               A house is a lifelong dream built through years of hard work. We deliver quality
               residential homes, commercial complexes, and synthetic football turf arenas across
               Manganam, Kalathipady, and Central Kerala within an affordable budget.
             </p>
-
-            <div className="flex flex-wrap gap-4 pt-2">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/constructions/projects"
-                className="clip-bevel-sm inline-flex items-center gap-2 bg-red-600 px-6 py-3.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-red-500"
+                className="site-action inline-flex items-center gap-2 px-6 py-3.5"
               >
-                View Portfolio
-                <ArrowUpRight className="h-4 w-4" />
+                View our work <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/constructions/contact"
-                className="border border-zinc-700 bg-zinc-900/70 px-6 py-3.5 font-mono-tech text-xs uppercase tracking-[0.18em] text-zinc-200 transition hover:border-zinc-400 hover:text-white"
+                className="site-action site-action-secondary inline-flex items-center px-6 py-3.5"
               >
-                Request Budget Quote
+                Talk to our team
               </Link>
+            </div>
+          </div>
+          <div className="division-hero-art relative min-h-[300px] overflow-hidden border-l-4 border-red-600 bg-zinc-200 lg:col-span-5 lg:min-h-[590px]">
+            <img
+              src="/images/photos/constructions-hero.jpg"
+              alt="A Red Jewels construction project in progress"
+              className="absolute inset-0 h-full w-full object-cover grayscale"
+            />
+            <div className="absolute bottom-0 left-0 right-0 bg-white/95 p-4 sm:p-5">
+              <p className="font-display text-xl font-bold uppercase text-zinc-900 sm:text-2xl">
+                Quality, made tangible.
+              </p>
+              <p className="mt-1 text-xs text-zinc-500 sm:text-sm">
+                Built with care in Manganam, Kottayam.
+              </p>
             </div>
           </div>
         </div>

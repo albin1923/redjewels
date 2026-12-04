@@ -5,8 +5,6 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { VizzHeading } from "@/components/VizzHeading";
 import {
-  AnimatedStat,
-  CrestMedallion,
   DiamondDivider,
   Reveal,
   SpotlightCard,
@@ -15,169 +13,93 @@ import { EditorialVisionSpread, PortalTriptych } from "@/components/HomeShowcase
 import { COMPANY_INFO, GOOGLE_REVIEWS } from "@/lib/data";
 
 export default function VenturesHomePage() {
-  const tickerItems = [
-    "RED JEWELS VENTURES PVT. LTD.",
-    "KOTTAYAM, KERALA",
-    "MEN'S FOOTBALL ACADEMY (U10–U19)",
-    "WOMEN'S FOOTBALL ACADEMY · RFA KOTTAYAM",
-    "SCHOLARSHIPS & ZERO DISCRIMINATION",
-    "RED JEWELS BUILDERS & CONSTRUCTIONS",
-    "AFFORDABLE QUALITY DREAM HOMES",
-    "FIFA-GRADE SYNTHETIC TURF ARENAS",
-  ];
-
   return (
     <div className="min-h-screen bg-[#070709] text-zinc-100">
       <Navbar division="ventures" />
 
-      {/* ACT 1 — EDITORIAL HERO */}
-      <section className="editorial-hero relative min-h-[84vh] flex flex-col justify-between overflow-hidden border-b border-zinc-800/80">
-        {/* Dramatic Atmospheric Backdrop */}
-        <div className="absolute inset-0">
-          <img
-            src="/images/photos/constructions-hero.jpg"
-            alt="Architecture and construction by Red Jewels Ventures"
-            className="h-full w-full object-cover opacity-55 grayscale contrast-125 sepia"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#21170e]/65 via-[#21170e]/60 to-[#21170e]/90" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#21170e]/80 via-[#21170e]/45 to-[#21170e]/25" />
-          <div className="absolute -right-24 top-10 h-[520px] w-[520px] rounded-full bg-amber-700/15 blur-[130px]" />
-          <div className="absolute inset-0 bg-architectural-grid opacity-30" />
-        </div>
-
-        {/* Main Hero Composition */}
-        <div className="relative mx-auto w-full max-w-[1440px] px-5 pt-16 pb-12 sm:px-8 sm:pt-24">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-8 animate-fade-in-up">
-              <div className="flex items-center gap-3">
-                <span className="inline-block h-2 w-2 rotate-45 bg-red-600" />
-                <p className="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-zinc-400">
-                  A home for sport, craft &amp; community · Kottayam, Kerala
-                </p>
-              </div>
-
-              <h1 className="font-display mt-8 text-6xl font-normal leading-[0.9] tracking-[-0.045em] sm:text-8xl lg:text-[8.5rem]">
-                <span className="text-metallic block">Red Jewels</span>
-                <span className="font-serif-editorial mt-2 block text-5xl italic tracking-normal text-white sm:text-7xl lg:text-[7.2rem]">
-                  Ventures
-                </span>
-              </h1>
-
-              <div className="mt-8 grid gap-6 border-l border-red-600/80 pl-5 sm:max-w-2xl">
-                <p className="text-base leading-relaxed text-zinc-300 sm:text-lg">
-                  One parent company uniting <strong className="text-white">Men&apos;s</strong> &amp;{" "}
-                  <strong className="text-white">Women&apos;s Football Academies</strong> with{" "}
-                  <strong className="text-white">Red Jewels Builders &amp; Constructions</strong>{" "}
-                  — built on inclusive opportunity and affordable quality.
-                </p>
-              </div>
-
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                <a
-                  href="#portals"
-                  className="clip-bevel-sm inline-flex items-center gap-2.5 bg-red-600 px-7 py-4 font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-red-500"
-                >
-                  Explore Portals
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-                <Link
-                  href="/about"
-                  className="hero-secondary-cta inline-flex items-center gap-2 border border-zinc-700 bg-zinc-900/60 px-7 py-4 font-mono-tech text-xs uppercase tracking-[0.18em] text-zinc-200 transition hover:border-zinc-400 hover:text-white"
-                >
-                  Our Vision &amp; Story
-                </Link>
-                <Link
-                  href="/contact"
-                  className="px-4 py-4 font-mono-tech text-xs uppercase tracking-[0.2em] text-zinc-400 transition hover:text-red-400"
-                >
-                  Contact Desk →
-                </Link>
-              </div>
+      <section className="site-hero border-b border-zinc-800/80">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
+          <div className="relative z-10 lg:col-span-7">
+            <p className="site-kicker">Rooted in Kottayam · Red Jewels Ventures</p>
+            <h1 className="site-hero-title mt-7 text-[4.25rem] leading-[0.82] sm:text-8xl lg:text-[8.4rem]">
+              <span className="block">Where we</span>
+              <span className="block text-red-600">play, build</span>
+              <span className="block">and belong.</span>
+            </h1>
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+              One Kottayam family, building opportunity on the pitch and beyond it — through
+              football academies for every player and homes made for real life.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#portals" className="site-action inline-flex items-center gap-3 px-6 py-3.5">
+                Explore our ventures <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <Link
+                href="/about"
+                className="site-action site-action-secondary inline-flex items-center px-6 py-3.5"
+              >
+                Our story
+              </Link>
             </div>
+          </div>
 
-            {/* Right Framed Medallion */}
-            <div className="flex flex-col items-center lg:col-span-4 lg:items-end animate-scale-in">
-              <div className="relative flex flex-col items-center">
-                <div className="animate-crest-aura pointer-events-none absolute -inset-6 rounded-full bg-radial from-red-600/25 via-zinc-500/10 to-transparent blur-2xl" />
-                <CrestMedallion
-                  src="/images/red-jewels-ventures-logo.jpg"
-                  alt="Red Jewels Ventures Official Crest"
-                  size="xl"
-                />
-                <div className="mt-6 flex items-center gap-6 border-t border-zinc-800 pt-4 text-center">
-                  <div>
-                    <p className="font-display text-xl font-bold text-white">
-                      <AnimatedStat target={3} prefix="0" />
-                    </p>
-                    <p className="font-mono-tech text-[9px] uppercase tracking-[0.22em] text-zinc-500">
-                      Portals
-                    </p>
-                  </div>
-                  <span className="h-6 w-px bg-zinc-800" />
-                  <div>
-                    <p className="font-display text-xl font-bold text-red-500">
-                      <AnimatedStat target={100} suffix="%" />
-                    </p>
-                    <p className="font-mono-tech text-[9px] uppercase tracking-[0.22em] text-zinc-500">
-                      Inclusive
-                    </p>
-                  </div>
-                  <span className="h-6 w-px bg-zinc-800" />
-                  <div>
-                    <p className="font-display text-xl font-bold text-zinc-200">4.9★</p>
-                    <p className="font-mono-tech text-[9px] uppercase tracking-[0.22em] text-zinc-500">
-                      Kottayam
-                    </p>
-                  </div>
-                </div>
-              </div>
+          <div className="site-hero-collage relative mx-auto w-full max-w-[590px] pb-10 pl-5 sm:pl-10 lg:col-span-5 lg:pb-12 lg:pl-8">
+            <div className="site-hero-image relative aspect-[4/4.5] overflow-hidden border border-zinc-700 bg-zinc-800">
+              <img
+                src="/images/photos/womens-training.jpg"
+                alt="Young players taking part in an outdoor football practice"
+                className="h-full w-full object-cover"
+              />
             </div>
+            <div className="hero-quote absolute -left-1 bottom-0 z-10 w-[65%] bg-red-600 p-5 text-white sm:p-6">
+              <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-white/75">
+                More than a game
+              </p>
+              <p className="mt-1 font-display text-3xl font-bold uppercase leading-[0.95] text-white sm:text-4xl">
+                A future in motion.
+              </p>
+            </div>
+            <div className="absolute -right-1 bottom-5 z-10 hidden w-[34%] border-[5px] border-white bg-white shadow-sm sm:block">
+              <img
+                src="/images/photos/constructions-residential.jpg"
+                alt="A completed Red Jewels residential project"
+                className="aspect-[1.15] w-full object-cover grayscale"
+              />
+              <p className="px-2 py-1.5 font-display text-xs font-bold uppercase tracking-wide text-zinc-800">
+                Built to belong
+              </p>
+            </div>
+            <p className="absolute right-0 top-3 font-display text-xs font-bold uppercase tracking-[0.16em] text-zinc-500 [writing-mode:vertical-rl]">
+              Sport / Community / Craft
+            </p>
           </div>
         </div>
 
-        {/* Bottom Architectural Index Strip */}
-        <div className="relative border-t border-zinc-800/80 bg-[#0a0a0d]/90 backdrop-blur-md">
-          <div className="mx-auto grid max-w-[1440px] divide-y divide-zinc-800/80 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="border-t border-zinc-800 bg-white">
+          <div className="mx-auto grid max-w-[1440px] divide-y divide-zinc-800 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8">
             {[
-              { idx: "01", label: "Men's Football Academy", sub: "U10–U19 Residential & Scholarships", href: "/mens-football" },
-              { idx: "02", label: "Women's Football (RFA)", sub: "Zero-Barrier KWL Pathway", href: "/womens-football" },
-              { idx: "03", label: "Builders & Constructions", sub: "Dream Homes · Affordable Quality", href: "/constructions" },
+              { idx: "01", label: "Men's Football Academy", sub: "U10–U19 · Pathways & scholarships", href: "/mens-football" },
+              { idx: "02", label: "Women's Football · RFA", sub: "A place to play. A path to progress.", href: "/womens-football" },
+              { idx: "03", label: "Builders & Constructions", sub: "Homes and sports spaces, made well.", href: "/constructions" },
             ].map((item) => (
               <Link
                 key={item.idx}
                 href={item.href}
-                className="group flex items-center justify-between px-6 py-4 transition hover:bg-zinc-900/70"
+                className="group flex items-center justify-between gap-4 py-5 transition-colors hover:bg-zinc-100 sm:px-5"
               >
                 <div>
-                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.24em] text-red-500">
-                    {item.idx} · Portal
-                  </p>
-                  <p className="font-display mt-0.5 text-sm font-bold uppercase text-white">
+                  <p className="site-index">{item.idx}</p>
+                  <p className="mt-1 font-display text-xl font-bold uppercase leading-none text-zinc-900 sm:text-2xl">
                     {item.label}
                   </p>
-                  <p className="text-[11px] text-zinc-500">{item.sub}</p>
+                  <p className="mt-1 text-xs text-zinc-500 sm:text-sm">{item.sub}</p>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-zinc-600 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-red-500" />
+                <ArrowUpRight className="h-5 w-5 shrink-0 text-red-600 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
             ))}
           </div>
         </div>
       </section>
-
-      {/* TICKER */}
-      <div className="overflow-hidden border-b border-zinc-800/80 bg-[#101014] py-3">
-        <div className="animate-marquee flex items-center gap-10">
-          {[...tickerItems, ...tickerItems].map((item, idx) => (
-            <span
-              key={idx}
-              className="font-mono-tech inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.26em] text-zinc-400"
-            >
-              <span className="inline-block h-1.5 w-1.5 rotate-45 bg-red-600" />
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
 
       {/* ACT 2 — INTERACTIVE PORTAL TRIPTYCH */}
       <section id="portals" className="border-b border-zinc-800/80 bg-[#070709] py-20 sm:py-24">

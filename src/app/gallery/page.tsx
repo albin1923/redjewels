@@ -129,7 +129,7 @@ export default function VenturesGalleryPage() {
                           className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#101014] via-transparent to-black/30" />
-                        <span className="font-mono-tech absolute left-3.5 top-3.5 border border-red-500/40 bg-black/75 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-red-300 backdrop-blur-md">
+                        <span className="photo-tag font-display absolute left-3.5 top-3.5 px-2.5 py-1 text-xs font-bold uppercase">
                           {divisionLabel(item.division)}
                         </span>
                         <span className="absolute right-3.5 top-3.5 bg-black/65 p-2 text-zinc-300 opacity-0 backdrop-blur-md transition group-hover:opacity-100">

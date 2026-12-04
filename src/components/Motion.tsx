@@ -59,39 +59,13 @@ export function SpotlightCard({
   children: React.ReactNode;
   className?: string;
 }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [pos, setPos] = useState({ x: -300, y: -300, active: false });
-
   return (
-    <div
-      ref={ref}
-      onMouseMove={(e) => {
-        const rect = ref.current?.getBoundingClientRect();
-        if (!rect) return;
-        setPos({
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top,
-          active: true,
-        });
-      }}
-      onMouseLeave={() => setPos((p) => ({ ...p, active: false }))}
-      className={`relative overflow-hidden border border-zinc-800/90 bg-[#101014] transition-colors duration-300 hover:border-zinc-600/80 ${className}`}
-    >
-      <div
-        className="pointer-events-none absolute -inset-px transition-opacity duration-300"
-        style={{
-          opacity: pos.active ? 1 : 0,
-          background: `radial-gradient(360px circle at ${pos.x}px ${pos.y}px, rgba(220,38,38,0.14), rgba(212,212,216,0.04) 45%, transparent 75%)`,
-        }}
-      />
+    <div className={`spotlight-card relative overflow-hidden ${className}`}>
       <div className="relative z-10 h-full">{children}</div>
     </div>
   );
 }
 
-/**
- * Circular brushed-silver medallion frame for the Red Jewels crest images.
- */
 export function CrestMedallion({
   src,
   alt,
@@ -113,37 +87,30 @@ export function CrestMedallion({
       : "h-9 w-9";
 
   return (
-    <div
-      className={`relative shrink-0 overflow-hidden rounded-full bg-black ring-1 ring-zinc-500/40 shadow-[0_0_25px_rgba(220,38,38,0.18)] ${dims}`}
-    >
+    <div className={`crest-medallion relative shrink-0 ${dims}`}>
       <img
         src={src}
         alt={alt}
-        className={`h-full w-full ${
+        className={`h-full w-full object-center ${
           isWomens
             ? "object-contain p-1 scale-100"
-            : "object-cover object-center scale-[1.12]"
+            : "object-cover scale-[1.08]"
         }`}
       />
-      <div className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/15" />
     </div>
   );
 }
 
 export function DiamondDivider({ label }: { label?: string }) {
   return (
-    <div className="flex items-center gap-4">
-      <div className="h-px flex-1 bg-gradient-to-r from-transparent via-zinc-700 to-zinc-800" />
-      <div className="flex items-center gap-2.5">
-        <span className="inline-block h-2 w-2 rotate-45 border border-red-500 bg-red-600/40" />
-        {label && (
-          <span className="font-mono-tech text-[10px] uppercase tracking-[0.28em] text-zinc-400">
-            {label}
-          </span>
-        )}
-        <span className="inline-block h-2 w-2 rotate-45 border border-zinc-500 bg-zinc-800" />
-      </div>
-      <div className="h-px flex-1 bg-gradient-to-l from-transparent via-zinc-700 to-zinc-800" />
+    <div className="flex items-center gap-4 border-y border-zinc-800 py-3">
+      <span className="h-2 w-2 bg-red-600" />
+      {label && (
+        <span className="font-mono-tech text-xs font-bold uppercase text-zinc-400">
+          {label}
+        </span>
+      )}
+      <span className="h-px flex-1 bg-zinc-800" />
     </div>
   );
 }

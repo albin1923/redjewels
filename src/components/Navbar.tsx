@@ -106,7 +106,7 @@ export function Navbar({ division = "ventures" }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-500 ${
+      className={`site-header sticky top-0 z-50 transition-all duration-300 ${
         scrolled
           ? "border-b border-zinc-800/90 glass-obsidian"
           : "border-b border-white/[0.06] bg-[#070709]/80 backdrop-blur-md"
@@ -114,7 +114,7 @@ export function Navbar({ division = "ventures" }: NavbarProps) {
     >
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-3 sm:px-8">
         {/* Crest & Wordmark */}
-        <Link href={cfg.basePath} className="group flex items-center gap-3.5">
+        <Link href={cfg.basePath} className="site-brand group flex items-center gap-3.5">
           <CrestMedallion
             src={cfg.logo}
             alt={`${cfg.brandLight} ${cfg.brandBold}`}
@@ -133,7 +133,7 @@ export function Navbar({ division = "ventures" }: NavbarProps) {
         </Link>
 
         {/* Architectural Center Nav */}
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav         className="site-nav hidden items-center gap-7 lg:flex">
           {cfg.links.map((link) => {
             const active = pathname === link.href;
             return (
@@ -155,36 +155,33 @@ export function Navbar({ division = "ventures" }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right: Portal Switcher + Bevel CTA */}
+        {/* Portal shortcuts and primary contact action */}
         <div className="hidden items-center gap-4 lg:flex">
-          <div className="flex items-center border border-zinc-800 bg-zinc-950/70 p-0.5">
-            {PORTAL_LINKS.map((p) => {
-              const isDiv =
-                (p.href === "/" && division === "ventures") ||
-                (p.href === "/mens-football" && division === "mens") ||
-                (p.href === "/womens-football" && division === "womens") ||
-                (p.href === "/constructions" && division === "constructions");
+          <nav className="portal-switch hidden items-center gap-3 xl:flex" aria-label="Other divisions">
+            {PORTAL_LINKS.map((portal) => {
+              const active =
+                (portal.href === "/" && division === "ventures") ||
+                (portal.href === "/mens-football" && division === "mens") ||
+                (portal.href === "/womens-football" && division === "womens") ||
+                (portal.href === "/constructions" && division === "constructions");
+
               return (
                 <Link
-                  key={p.href}
-                  href={p.href}
-                  className={`px-2.5 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.16em] transition ${
-                    isDiv
-                      ? "bg-zinc-800 text-white font-semibold"
-                      : "text-zinc-500 hover:text-zinc-200"
-                  }`}
+                  key={portal.href}
+                  href={portal.href}
+                  aria-current={active ? "page" : undefined}
+                  className={active ? "is-current" : ""}
                 >
-                  {p.label}
+                  {portal.label}
                 </Link>
               );
             })}
-          </div>
-
+          </nav>
           <a
             href={`https://wa.me/${COMPANY_INFO.whatsappNumber}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="clip-bevel-sm inline-flex items-center gap-1.5 bg-red-600 px-4 py-2 font-mono-tech text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-red-500"
+            className="site-action inline-flex items-center gap-1.5 px-5 py-2.5 transition"
           >
             Connect
             <ArrowUpRight className="h-3 w-3" />
@@ -196,7 +193,7 @@ export function Navbar({ division = "ventures" }: NavbarProps) {
           type="button"
           onClick={() => setOpen(!open)}
           aria-label="Toggle Menu"
-          className="border border-zinc-800 bg-zinc-900 p-2 text-zinc-200 transition hover:border-red-500/60 lg:hidden"
+          className="border border-zinc-800 bg-white p-2 text-zinc-200 transition hover:border-red-500/60 lg:hidden"
         >
           {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>

@@ -15,7 +15,6 @@ import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { VizzHeading } from "./VizzHeading";
 import {
-  CrestMedallion,
   DiamondDivider,
   LightboxData,
   LightboxModal,
@@ -51,68 +50,47 @@ export function FootballPortalHome({ cfg }: { cfg: AcademyConfig }) {
     <div className="min-h-screen bg-[#070709] text-zinc-100">
       <Navbar division={cfg.division} />
 
-      {/* Editorial Hero */}
-      <section className="relative overflow-hidden border-b border-zinc-800/80">
-        <div className="absolute inset-0">
-          <img
-            src={cfg.heroImage}
-            alt={`${cfg.brandLight} ${cfg.brandBold}`}
-            className="h-full w-full object-cover opacity-30"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070709] via-[#070709]/80 to-[#070709]/40" />
-          <div className="absolute -right-24 top-0 h-[440px] w-[440px] rounded-full bg-red-600/15 blur-[120px]" />
-          <div className="absolute inset-0 bg-architectural-grid opacity-55" />
-        </div>
-
-        <div className="relative mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-8 space-y-6 animate-fade-in-up">
-              <div className="flex items-center gap-3">
-                <span className="inline-block h-2 w-2 rotate-45 bg-red-600" />
-                <p className="font-mono-tech text-[10px] uppercase tracking-[0.3em] text-zinc-400">
-                  {cfg.eyebrow} · {cfg.subdomain}
-                </p>
-              </div>
-
-              <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
-                <span className="text-metallic">{cfg.brandLight} </span>
-                <span className="text-ruby-facet">{cfg.brandBold}</span>
-              </h1>
-
-              <p className="font-mono-tech text-[11px] uppercase tracking-[0.26em] text-zinc-400">
-                {cfg.tagline}
-              </p>
-
-              <p className="max-w-2xl border-l-2 border-red-600 pl-5 text-sm sm:text-base leading-relaxed text-zinc-300">
-                {cfg.aboutLead}
-              </p>
-
-              <div className="flex flex-wrap gap-4 pt-2">
-                <Link
-                  href={`${cfg.basePath}/seasons`}
-                  className="clip-bevel-sm inline-flex items-center gap-2 bg-red-600 px-6 py-3.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-red-500"
-                >
-                  View Seasons
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href={`${cfg.basePath}/contact`}
-                  className="border border-zinc-700 bg-zinc-900/70 px-6 py-3.5 font-mono-tech text-xs uppercase tracking-[0.18em] text-zinc-200 transition hover:border-zinc-400 hover:text-white"
-                >
-                  Trials &amp; Scholarships
-                </Link>
-              </div>
+      <section className="division-hero border-b border-zinc-800/80 bg-white">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+          <div className="relative z-10 py-14 sm:py-20 lg:col-span-7 lg:py-24">
+            <p className="site-kicker">{cfg.eyebrow} · {cfg.location}</p>
+            <h1 className="site-hero-title mt-7 text-6xl leading-[0.85] sm:text-8xl lg:text-[7.5rem]">
+              <span className="block text-zinc-900">{cfg.brandLight}</span>
+              <span className="block text-red-600">{cfg.brandBold}</span>
+            </h1>
+            <p className="mt-4 font-display text-2xl font-semibold uppercase tracking-wide text-zinc-500 sm:text-3xl">
+              {cfg.tagline}
+            </p>
+            <p className="mt-6 max-w-xl border-l-4 border-red-600 pl-5 text-sm leading-relaxed text-zinc-400 sm:text-base">
+              {cfg.aboutLead}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href={`${cfg.basePath}/seasons`}
+                className="site-action inline-flex items-center gap-2 px-6 py-3.5"
+              >
+                Explore the season <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href={`${cfg.basePath}/contact`}
+                className="site-action site-action-secondary inline-flex items-center px-6 py-3.5"
+              >
+                Trials &amp; scholarships
+              </Link>
             </div>
-
-            <div className="flex flex-col items-center lg:col-span-4 lg:items-end animate-scale-in">
-              <CrestMedallion
-                src={cfg.logo}
-                alt="Academy Crest"
-                size="xl"
-                isWomens={cfg.division === "womens"}
-              />
-              <p className="font-mono-tech mt-5 text-[10px] uppercase tracking-[0.24em] text-zinc-500">
-                Parent: Red Jewels Ventures
+          </div>
+          <div className="division-hero-art relative min-h-[300px] overflow-hidden border-l-4 border-red-600 bg-zinc-200 lg:col-span-5 lg:min-h-[590px]">
+            <img
+              src={cfg.heroImage}
+              alt={`${cfg.brandLight} ${cfg.brandBold} training in Kottayam`}
+              className="absolute inset-0 h-full w-full object-cover grayscale"
+            />
+            <div className="absolute bottom-0 left-0 right-0 bg-white/95 p-4 sm:p-5">
+              <p className="font-display text-xl font-bold uppercase text-zinc-900 sm:text-2xl">
+                {cfg.division === "mens" ? "Earn your place." : "Every player belongs."}
+              </p>
+              <p className="mt-1 text-xs text-zinc-500 sm:text-sm">
+                Red Jewels Academy · Kottayam
               </p>
             </div>
           </div>

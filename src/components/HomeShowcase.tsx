@@ -140,7 +140,7 @@ export function EditorialVisionSpread() {
   const pillars = [
     {
       ...GROUP_PILLARS[0],
-      image: "/images/photos/stadium-pitch.jpg",
+      image: "/images/photos/womens-hero.jpg",
       quote: "One parent company, bringing every venture under one unified standard.",
       detail: COMPANY_INFO.history,
       ctaLabel: "Read Group Story",
@@ -239,7 +239,7 @@ export function EditorialVisionSpread() {
             <img
               src={current.image}
               alt={current.title}
-              className="h-full w-full object-cover opacity-75 transition duration-700"
+              className="editorial-vision-image h-full w-full object-cover opacity-75 transition duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#111115] via-[#111115]/30 to-transparent" />
             <span className="font-mono-tech absolute left-6 top-5 border border-white/15 bg-black/70 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-red-400 backdrop-blur-md">

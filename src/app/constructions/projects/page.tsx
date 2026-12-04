@@ -76,7 +76,7 @@ export default function ConstructionsProjectsPage() {
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#101014] via-transparent to-black/30" />
-                      <span className="font-mono-tech absolute left-4 top-4 border border-red-500/40 bg-black/75 px-3 py-1 text-[10px] uppercase tracking-widest text-red-300 backdrop-blur-md">
+                      <span className="photo-tag font-display absolute left-4 top-4 px-3 py-1 text-xs font-bold uppercase">
                         {p.status} · {p.year}
                       </span>
                       <span className="absolute right-4 top-4 bg-black/65 p-2 text-zinc-300 opacity-0 backdrop-blur-md transition group-hover:opacity-100">

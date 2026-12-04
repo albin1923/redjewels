@@ -6,7 +6,7 @@ import { CrestMedallion } from "./Motion";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-zinc-800 bg-[#050507] text-zinc-400">
+    <footer className="site-footer relative border-t border-zinc-800 bg-[#050507] text-zinc-400">
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20">
         {/* Editorial Statement Band */}
         <div className="grid gap-8 border-b border-zinc-800/80 pb-14 lg:grid-cols-12 lg:items-end">
@@ -14,7 +14,7 @@ export function Footer() {
             <p className="font-mono-tech text-[10px] uppercase tracking-[0.34em] text-red-500">
               {COMPANY_INFO.name}
             </p>
-            <h2 className="font-display mt-3 text-3xl uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h2 className="site-section-heading mt-3 text-4xl sm:text-6xl lg:text-7xl">
               <span className="text-zinc-400">WE SHAPE </span>
               <span className="font-serif-editorial font-normal italic lowercase text-red-400">
                 the
